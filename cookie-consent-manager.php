@@ -3,7 +3,7 @@
  * Plugin Name: Cookie Consent Manager
  * Plugin URI:  https://potokipaul.com
  * Description: Cookie consent engine — granular categories, automatic third-party script blocking, consent logging for audits, and Google Consent Mode v2 support. Built as the core engine of a larger cookie-compliance plugin (banner + logging now; geo-targeting, cookie scanning and auto policy generation planned for later phases).
- * Version:     0.1.0
+ * Version:     0.1.1
  * Requires PHP: 7.4
  * Requires at least: 5.8
  * Author:      Paul Potoki
@@ -16,7 +16,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit; // No direct access.
 }
 
-define( 'CCM_VERSION', '0.1.0' );
+define( 'CCM_VERSION', '0.1.1' );
 define( 'CCM_PLUGIN_FILE', __FILE__ );
 define( 'CCM_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 define( 'CCM_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
@@ -56,6 +56,7 @@ function ccm_activate() {
 		'script_map'      => array(),
 		'auto_block'      => true,
 		'auto_patterns'   => CCM_Auto_Blocker::default_patterns(),
+		'trust_proxy_headers' => false,
 		'legal_links'     => array(
 			'privacy'    => array( 'page_id' => 0, 'url' => '', 'label' => __( 'Privacy Policy', 'cookie-consent-manager' ) ),
 			'terms'      => array( 'page_id' => 0, 'url' => '', 'label' => __( 'Terms of Service', 'cookie-consent-manager' ) ),

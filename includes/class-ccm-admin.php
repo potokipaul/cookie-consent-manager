@@ -65,6 +65,7 @@ class CCM_Admin {
 		$clean['text_color']      = sanitize_hex_color( $input['text_color'] ?? '' ) ?: $existing['text_color'];
 		$clean['accent_color']    = sanitize_hex_color( $input['accent_color'] ?? '' ) ?: $existing['accent_color'];
 		$clean['auto_block']      = ! empty( $input['auto_block'] );
+		$clean['trust_proxy_headers'] = ! empty( $input['trust_proxy_headers'] );
 		$clean['delete_data_on_uninstall'] = ! empty( $input['delete_data_on_uninstall'] );
 
 		foreach ( array( 'preferences', 'analytics', 'marketing' ) as $cat ) {
@@ -179,7 +180,7 @@ class CCM_Admin {
 			$cats     = json_decode( $log->categories, true );
 			$cats_str = $cats ? implode( '; ', array_keys( array_filter( $cats ) ) ) : '';
 
-			fputcsv( $out, array(
+			fputcsv( $out, array_map( array( $this, 'csv_safe' ), array(
 				$log->created_at,
 				$log->consent_uuid,
 				$log->region,
@@ -189,10 +190,26 @@ class CCM_Admin {
 				$log->page_url,
 				$log->ip_hash,
 				$log->user_agent,
-			) );
+			) ) );
 		}
 
 		fclose( $out );
 		exit;
+	}
+
+	/**
+	 * Neutralizes CSV/formula injection (CWE-1236). page_url, user_agent
+	 * and policy_version all originate from the public REST endpoint —
+	 * a visitor fully controls their content. Excel/Sheets treat a cell
+	 * starting with =, +, -, or @ as a formula, so anything a visitor
+	 * sends could execute in whoever's spreadsheet app opens this export.
+	 * Prefixing with a straight quote forces it to be read as plain text.
+	 */
+	protected function csv_safe( $value ) {
+		$value = (string) $value;
+		if ( '' !== $value && false !== strpos( "=+-@\t\r", $value[0] ) ) {
+			return "'" . $value;
+		}
+		return $value;
 	}
 }

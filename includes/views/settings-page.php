@@ -80,6 +80,15 @@
 			</tr>
 		</table>
 
+		<h2><?php esc_html_e( 'Region Detection', 'cookie-consent-manager' ); ?></h2>
+		<p>
+			<?php esc_html_e( 'Region is read from a header your CDN adds to each request (e.g. Cloudflare\'s CF-IPCountry). Only turn this on if that\'s actually true for this site — if it isn\'t, a visitor could set that header themselves and fake their region.', 'cookie-consent-manager' ); ?>
+		</p>
+		<label>
+			<input type="checkbox" name="ccm_settings[trust_proxy_headers]" value="1" <?php checked( ! empty( $settings['trust_proxy_headers'] ) ); ?> />
+			<?php esc_html_e( 'This site is proxied through Cloudflare (or another CDN that sets a trustworthy country/IP header)', 'cookie-consent-manager' ); ?>
+		</label>
+
 		<h2><?php esc_html_e( 'Legal Pages', 'cookie-consent-manager' ); ?></h2>
 		<p><?php esc_html_e( 'Link your Privacy Policy, Terms of Service, and/or Disclaimer in the consent popup. Pick an existing page, or paste a custom URL if it lives elsewhere. Leave both blank and that link is simply left out of the popup — it never shows a broken or empty link.', 'cookie-consent-manager' ); ?></p>
 		<table class="form-table">

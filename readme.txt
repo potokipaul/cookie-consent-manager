@@ -2,7 +2,7 @@
 Contributors: potokipaul
 Requires at least: 5.8
 Requires PHP: 7.4
-Stable tag: 0.1.0
+Stable tag: 0.1.1
 License: GPLv2 or later
 
 Core consent engine: granular categories, automatic + manual third-party
@@ -30,6 +30,23 @@ script blocking, consent logging, and Google Consent Mode v2 support.
   View consent log.
 * Basic appearance controls: position, background/text/accent color,
   all button and message text.
+
+== Security (0.1.1) ==
+
+* CSV export now neutralizes formula-injection payloads (CWE-1236) —
+  page_url, user_agent and policy_version are visitor-controlled fields;
+  a cell starting with =, +, -, @, tab, or CR is now prefixed with a
+  quote so spreadsheet apps read it as text, not a formula.
+* The consent-logging REST endpoint is rate-limited (20 requests per
+  10 minutes per IP) to prevent scripted flooding of the audit log.
+* Region/IP-forwarding headers (CF-IPCountry, CF-Connecting-IP,
+  X-Forwarded-For, etc.) are no longer trusted by default. Enable
+  "This site is proxied through Cloudflare…" under Settings > Cookie
+  Consent > Region Detection only if that's actually true — otherwise
+  a visitor hitting the origin directly could set those headers
+  themselves and fake their IP/region in the log.
+* policy_version and page_url are now length-capped before insert to
+  match their DB columns.
 
 == NOT in this MVP (planned next phases) ==
 

@@ -11,7 +11,15 @@ if ( ! defined( 'ABSPATH' ) ) exit;
  */
 class CCM_Geo {
 
-	public static function detect_country_code() {
+	public static function detect_country_code( $trust_headers = false ) {
+		// Only trust a CDN's country header if the admin has explicitly
+		// confirmed (Settings > Cookie Consent) that this site actually
+		// sits behind one. Otherwise a request straight to the origin
+		// could set CF-IPCountry itself and spoof the region.
+		if ( ! $trust_headers ) {
+			return null;
+		}
+
 		$headers = array(
 			'HTTP_CF_IPCOUNTRY',            // Cloudflare — auto-added whenever proxying is on.
 			'HTTP_CLOUDFRONT_VIEWER_COUNTRY', // AWS CloudFront (needs the header enabled in the distribution).

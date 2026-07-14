@@ -68,7 +68,7 @@ $reset_url = admin_url( 'options-general.php?page=ccm-consent-log' );
 
 	<?php if ( $stats['total'] > 0 && 0 === $stats['with_region'] ) : ?>
 	<div class="ccm-region-notice">
-		<?php esc_html_e( 'No region has been recorded yet. Region is detected from a CDN header (Cloudflare\'s CF-IPCountry, for example) — if this site isn\'t proxied through one of those, the region column will stay empty until a full GeoIP lookup is added in a later phase.', 'cookie-consent-manager' ); ?>
+		<?php esc_html_e( 'No region has been recorded yet. Region detection is off by default and only reads a CDN header (like Cloudflare\'s CF-IPCountry) once you\'ve confirmed it in Settings > Cookie Consent > Region Detection — trusting it without confirming first would let a visitor fake their own region.', 'cookie-consent-manager' ); ?>
 	</div>
 	<?php endif; ?>
 

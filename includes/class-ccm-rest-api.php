@@ -28,16 +28,30 @@ class CCM_REST_API {
 		$consent_uuid   = sanitize_text_field( (string) $request->get_param( 'consent_uuid' ) );
 		$categories_raw = $request->get_param( 'categories' );
 		$method         = sanitize_text_field( (string) $request->get_param( 'consent_method' ) );
-		$policy_version = sanitize_text_field( (string) $request->get_param( 'policy_version' ) );
-		$page_url       = esc_url_raw( (string) $request->get_param( 'page_url' ) );
-
-		// Detected from this very request's headers, not trusted from the
-		// client — more reliable and can't be spoofed by editing the JS payload.
-		$region = CCM_Geo::detect_country_code();
+		$policy_version = substr( sanitize_text_field( (string) $request->get_param( 'policy_version' ) ), 0, 20 );
+		$page_url       = substr( esc_url_raw( (string) $request->get_param( 'page_url' ) ), 0, 500 );
 
 		if ( ! preg_match( '/^[a-f0-9-]{36}$/i', $consent_uuid ) ) {
 			return new WP_Error( 'ccm_invalid_uuid', 'Invalid consent id.', array( 'status' => 400 ) );
 		}
+
+		$settings      = get_option( 'ccm_settings', array() );
+		$trust_headers = ! empty( $settings['trust_proxy_headers'] );
+		$raw_ip        = $this->get_client_ip( $trust_headers );
+
+		// Cap writes per IP: this endpoint has to stay public (it logs
+		// anonymous visitors), so nothing else stops it being scripted and
+		// flooded. A real visitor fires this once or twice per session;
+		// 20 in 10 minutes is generous headroom and still shuts down abuse.
+		if ( $this->is_rate_limited( $raw_ip ) ) {
+			return new WP_Error( 'ccm_rate_limited', 'Too many requests.', array( 'status' => 429 ) );
+		}
+
+		// Region is detected from this request's own headers (only if the
+		// admin has confirmed the site actually sits behind a geo-aware
+		// CDN) — never trusted from the client payload, so it can't be
+		// spoofed by editing the JS.
+		$region = CCM_Geo::detect_country_code( $trust_headers );
 
 		$allowed_categories = array( 'necessary', 'preferences', 'analytics', 'marketing' );
 		$categories = array();
@@ -48,7 +62,7 @@ class CCM_REST_API {
 		}
 		$categories['necessary'] = true; // Never optional.
 
-		$ip_hash = $this->hash_anonymized_ip( $this->get_client_ip() );
+		$ip_hash = $this->hash_anonymized_ip( $raw_ip );
 
 		CCM_DB::insert_log( array(
 			'consent_uuid'   => $consent_uuid,
@@ -64,17 +78,45 @@ class CCM_REST_API {
 		return rest_ensure_response( array( 'success' => true ) );
 	}
 
-	protected function get_client_ip() {
-		// CF-Connecting-IP first since a lot of your client sites sit
-		// behind Cloudflare already.
-		foreach ( array( 'HTTP_CF_CONNECTING_IP', 'HTTP_X_FORWARDED_FOR', 'REMOTE_ADDR' ) as $key ) {
-			if ( ! empty( $_SERVER[ $key ] ) ) {
-				$ip = trim( explode( ',', sanitize_text_field( wp_unslash( $_SERVER[ $key ] ) ) )[0] );
-				if ( filter_var( $ip, FILTER_VALIDATE_IP ) ) {
-					return $ip;
+	/**
+	 * Simple sliding-window cap using a transient, keyed off the request's
+	 * own IP (not the anonymized/hashed one — that's shared across a whole
+	 * /24 and would throttle everyone behind the same NAT together). The
+	 * raw IP only ever lives in this short-lived transient, never in the
+	 * permanent log.
+	 */
+	protected function is_rate_limited( $ip ) {
+		$key   = 'ccm_rl_' . md5( $ip );
+		$count = (int) get_transient( $key );
+
+		if ( $count >= 20 ) {
+			return true;
+		}
+
+		set_transient( $key, $count + 1, 10 * MINUTE_IN_SECONDS );
+		return false;
+	}
+
+	protected function get_client_ip( $trust_headers = false ) {
+		// Only look at CDN/proxy headers if the admin has explicitly
+		// confirmed this site sits behind one (Settings > Cookie Consent).
+		// Trusting them unconditionally lets anyone hitting the origin
+		// directly spoof X-Forwarded-For / CF-Connecting-IP themselves.
+		if ( $trust_headers ) {
+			foreach ( array( 'HTTP_CF_CONNECTING_IP', 'HTTP_X_FORWARDED_FOR' ) as $key ) {
+				if ( ! empty( $_SERVER[ $key ] ) ) {
+					$ip = trim( explode( ',', sanitize_text_field( wp_unslash( $_SERVER[ $key ] ) ) )[0] );
+					if ( filter_var( $ip, FILTER_VALIDATE_IP ) ) {
+						return $ip;
+					}
 				}
 			}
 		}
+
+		if ( ! empty( $_SERVER['REMOTE_ADDR'] ) && filter_var( $_SERVER['REMOTE_ADDR'], FILTER_VALIDATE_IP ) ) {
+			return sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ) );
+		}
+
 		return '0.0.0.0';
 	}
 
