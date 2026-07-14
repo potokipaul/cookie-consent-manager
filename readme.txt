@@ -73,11 +73,3 @@ the real safety net, since GA4/Ads tags loaded via GTM respect the
 consent signal on their own. If you'd rather hard-block the GTM container
 too, its default pattern is included in Settings but can be removed if it
 ends up blocking necessary tags configured inside it.
-
-== Before going live on a client site ==
-
-The banner text and category descriptions are generic starting points,
-not legal copy. Have Sarah (or whoever owns each site) confirm the actual
-wording, and double check region-specific requirements (opt-in vs.
-opt-out posture) before launch — this plugin gives you the mechanics,
-not the legal sign-off.
