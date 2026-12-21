@@ -1,62 +1,59 @@
-# Cookie Consent Manager
+# Cookie Consent Manager by Paul Potoki
 
 A WordPress cookie consent engine: granular consent categories, automatic
-third-party script blocking, an audit-ready consent log, and Google
-Consent Mode v2 support. Built as the core engine of a larger
-cookie-compliance plugin.
+script and embed blocking, an audit-ready consent log, and Google Consent
+Mode v2 support.
 
-## Features (v0.1.0)
+## Features (v1.1.1)
 
-- **Banner** — Accept All / Reject Non-Essential / Customize, keyboard
-  operable, rendered in a Shadow DOM so it can't collide with theme CSS.
-- **Google Consent Mode v2** — default-denied state fires before any tag
-  can load; updates per category the moment the visitor decides.
-- **Automatic script blocking** — a built-in, editable pattern list
-  catches common third-party trackers (Google tags, Meta Pixel, Hotjar,
-  ad networks, etc.) in the rendered HTML regardless of how they were
-  embedded, and keeps them inert until the matching category is accepted.
-- **Manual script mapping** — map any `wp_enqueue_script()` handle to a
-  category from Settings, no code required.
-- **Consent logging** — every decision stored with timestamp, categories
-  accepted, method, policy version, region (where detectable), and a
-  salted hash of an anonymized IP — never a raw, reversible IP.
-- **Modern log viewer** — stat cards, filters (method / region / date
-  range / consent ID), CSV export for compliance requests.
-- **Legal page links** — link Privacy Policy / Terms of Service /
-  Disclaimer (existing WP page or custom URL); shown in the Customize
-  panel only when set.
-- **Region detection** — via CDN headers (Cloudflare, CloudFront, Fastly,
-  Sucuri); no external API calls.
+- **Banner**: Accept All / Reject / Customize, with Accept and Reject styled
+  identically. It renders in a Shadow DOM so theme CSS can't touch it, and
+  adapts to phones with full-width stacked buttons.
+- **Change or withdraw consent at any time** through a floating cookie
+  settings button, the `[cocoman_manage_cookies]` shortcode, or any link to
+  `#cocoman-preferences`. Withdrawing a category deletes its known cookies and
+  reloads the page.
+- **Consent duration** defaults to 3 months from the decision, after which
+  visitors are asked again.
+- **Google Consent Mode v2**: denied by default; returning visitors'
+  choices are applied before any tag loads.
+- **Automatic script blocking** with an editable pattern list. It runs
+  safely on large pages and leaves JSON-LD and data scripts alone.
+- **Embed blocking**: YouTube, Vimeo, Maps and similar embeds show an
+  "Allow and load" placeholder until allowed.
+- **Manual script mapping** for `wp_enqueue_script()` handles.
+- **Consent log** with stats, filters, streaming CSV export (with
+  formula-injection protection) and optional retention clean-up. IPs are
+  stored only as salted hashes of anonymised addresses.
+- **Admin dashboard** with its own menu, tabbed settings, a live banner
+  preview (desktop and mobile), and a responsive layout.
 
-## Installation
-
-1. Download or clone this repo.
-2. Zip the `cookie-consent-manager` folder, or symlink it into
-   `wp-content/plugins/`.
-3. Activate from WP Admin → Plugins.
-4. Configure at **Settings → Cookie Consent**.
-
-## Roadmap
-
-- Geo-targeted banner posture (opt-in for EU/UK/Quebec/Nigeria vs.
-  opt-out/GPC for the rest of the US) — the `region` column already
-  exists in the schema, just not driving banner behavior yet.
-- MaxMind GeoLite2 local-DB fallback for sites not behind a
-  geo-aware CDN.
-- Automated periodic cookie scanning.
-- Auto-generated, auto-updating Cookie & Privacy Policy pages.
-- Full multilingual support (WPML/Polylang) and a formal WCAG audit.
-
-See `readme.txt` for developer notes (wiring a "Manage Cookies" link,
-checking consent in your own JS, wrapping inline third-party snippets)
-and known limitations (GTM container blocking trade-offs).
+See `readme.txt` for developer notes, known limitations and the full
+changelog.
 
 ## Before going live
 
-Banner copy and category descriptions are starting points, not legal
-text — confirm actual wording and region-specific requirements
-(opt-in vs. opt-out posture) with whoever owns the site before launch.
+Banner copy and category descriptions are starting points, not legal text.
+Confirm the wording and region-specific requirements (opt-in vs. opt-out)
+with whoever owns the site before launch. On a site behind Cloudflare, set
+**Advanced → Visitor IP address → Cloudflare**.
+
+## Development
+
+Requires Node.js and PHP on the command line. Run `npm install` once.
+
+| Command | What it does |
+| --- | --- |
+| `npm run build` | Minifies the head engine, regenerates the translation template and runs the build check |
+| `npm run check` | Fails if the minified engine is missing, empty, stale, unparseable or could break its inline `<script>` |
+| `npm test` | Runs the PHP tests in `tests/` (no WordPress or Composer needed), then the browser tests of the head engine in jsdom |
+| `npm run package` | Runs the build and the tests, then writes `dist/cookie-consent-manager-<version>.zip` |
+
+After editing `assets/js/cocoman-early.js`, run `npm run build`. The site
+uses the minified copy unless `SCRIPT_DEBUG` is on. Always release from
+`npm run package`: it leaves out the development files listed in
+`.distignore`.
 
 ## License
 
-GPLv2 or later — see [LICENSE](LICENSE).
+GPLv2 or later. See [LICENSE](LICENSE).

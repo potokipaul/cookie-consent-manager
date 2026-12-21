@@ -1,0 +1,885 @@
+# Copyright (C) 2026 Paul Potoki
+# This file is distributed under the GPL v2 or later.
+msgid ""
+msgstr ""
+"Project-Id-Version: Cookie Consent Manager by Paul Potoki 1.1.1\n"
+"Report-Msgid-Bugs-To: https://potokipaul.com\n"
+"POT-Creation-Date: 2026-12-21 15:39+0000\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"X-Domain: cookie-consent-manager\n"
+
+#. Plugin Name of the plugin
+#: cookie-consent-manager.php dist/cookie-consent-manager/includes/class-cocoman-admin.php:54 dist/cookie-consent-manager/includes/class-cocoman-admin.php:107 includes/class-cocoman-admin.php:55 includes/class-cocoman-admin.php:125
+msgid "Cookie Consent Manager by Paul Potoki"
+msgstr ""
+
+#. Plugin URI of the plugin
+#: cookie-consent-manager.php
+msgid "https://potokipaul.com/portfolio/cookie-consent-manager/"
+msgstr ""
+
+#. Description of the plugin
+#: cookie-consent-manager.php
+msgid "Cookie consent engine — granular categories, automatic script and embed blocking, consent logging for audits, and Google Consent Mode v2 support."
+msgstr ""
+
+#. Author of the plugin
+#: cookie-consent-manager.php
+msgid "Paul Potoki"
+msgstr ""
+
+#. Author URI of the plugin
+#: cookie-consent-manager.php
+msgid "https://potokipaul.com"
+msgstr ""
+
+#: dist/cookie-consent-manager/includes/class-cocoman-admin.php:44 dist/cookie-consent-manager/includes/class-cocoman-admin.php:45 includes/class-cocoman-admin.php:45 includes/class-cocoman-admin.php:46
+msgid "Cookie Consent"
+msgstr ""
+
+#: dist/cookie-consent-manager/includes/class-cocoman-admin.php:55 dist/cookie-consent-manager/includes/class-cocoman-admin.php:89 dist/cookie-consent-manager/includes/views/partials/header.php:30 includes/class-cocoman-admin.php:56 includes/class-cocoman-admin.php:90 includes/views/partials/header.php:30
+msgid "Settings"
+msgstr ""
+
+#: dist/cookie-consent-manager/includes/class-cocoman-admin.php:62 dist/cookie-consent-manager/includes/class-cocoman-admin.php:63 dist/cookie-consent-manager/includes/class-cocoman-admin.php:90 dist/cookie-consent-manager/includes/views/partials/header.php:33 includes/class-cocoman-admin.php:63 includes/class-cocoman-admin.php:64 includes/class-cocoman-admin.php:91 includes/views/partials/header.php:33
+msgid "Consent Log"
+msgstr ""
+
+#: dist/cookie-consent-manager/includes/class-cocoman-admin.php:103 includes/class-cocoman-admin.php:121
+msgid "Cookie Consent Manager stores each visitor’s cookie choice so it can be respected and, if required, proven. Adapt the text below to your site."
+msgstr ""
+
+#: dist/cookie-consent-manager/includes/class-cocoman-admin.php:104 includes/class-cocoman-admin.php:122
+msgid "Suggested text:"
+msgstr ""
+
+#: dist/cookie-consent-manager/includes/class-cocoman-admin.php:105 includes/class-cocoman-admin.php:123
+msgid "When you choose which cookies to allow, we store your choice in a cookie named “cocoman_consent” in your browser for up to 12 months (by default 3 months). We also keep a record of the choice on our server to demonstrate consent: a random consent ID, the date and time, the categories you allowed, the page address (without any query string), your browser’s user-agent string, the country your request came from where our hosting provider supplies it, and a one-way hash of your partially anonymised IP address. The full IP address is never stored. You can change or withdraw your choice at any time using the cookie settings button or link on our site."
+msgstr ""
+
+#: dist/cookie-consent-manager/includes/class-cocoman-admin.php:141 includes/class-cocoman-admin.php:159
+msgid "Ask every visitor for consent again? Existing choices will no longer count."
+msgstr ""
+
+#: dist/cookie-consent-manager/includes/class-cocoman-admin.php:142 includes/class-cocoman-admin.php:160
+msgid "Replace this list with the built-in defaults?"
+msgstr ""
+
+#: dist/cookie-consent-manager/includes/class-cocoman-admin.php:143 includes/class-cocoman-admin.php:161
+msgid "You have unsaved changes"
+msgstr ""
+
+#: dist/cookie-consent-manager/includes/class-cocoman-admin.php:144 includes/class-cocoman-admin.php:162
+msgid "All changes saved"
+msgstr ""
+
+#: dist/cookie-consent-manager/includes/class-cocoman-admin.php:145 includes/class-cocoman-admin.php:163
+msgid "Copied"
+msgstr ""
+
+#: dist/cookie-consent-manager/includes/class-cocoman-admin.php:346 dist/cookie-consent-manager/includes/class-cocoman-compat.php:165 includes/class-cocoman-admin.php:364 includes/class-cocoman-compat.php:165
+msgid "Sorry, you are not allowed to do that."
+msgstr ""
+
+#: dist/cookie-consent-manager/includes/class-cocoman-compat.php:148 includes/class-cocoman-compat.php:148
+msgid "Cookie Consent Manager was updated to 1.1."
+msgstr ""
+
+#. translators: %s: list of cache plugins
+#: dist/cookie-consent-manager/includes/class-cocoman-compat.php:152 includes/class-cocoman-compat.php:152
+#, php-format
+msgid "Your page cache (%s) was cleared automatically."
+msgstr ""
+
+#: dist/cookie-consent-manager/includes/class-cocoman-compat.php:155 includes/class-cocoman-compat.php:155
+msgid "If you also use a host or CDN cache (e.g. Cloudflare, Nginx, Varnish), please purge it once so every page loads the updated banner."
+msgstr ""
+
+#: dist/cookie-consent-manager/includes/class-cocoman-compat.php:157 includes/class-cocoman-compat.php:157
+msgid "Dismiss"
+msgstr ""
+
+#: dist/cookie-consent-manager/includes/class-cocoman-frontend.php:84 includes/class-cocoman-frontend.php:84
+msgid "Cookie consent"
+msgstr ""
+
+#: dist/cookie-consent-manager/includes/class-cocoman-frontend.php:85 includes/class-cocoman-frontend.php:85
+msgid "Cookie preferences"
+msgstr ""
+
+#: dist/cookie-consent-manager/includes/class-cocoman-frontend.php:86 includes/class-cocoman-frontend.php:86
+msgid "Close"
+msgstr ""
+
+#: dist/cookie-consent-manager/includes/class-cocoman-frontend.php:87 dist/cookie-consent-manager/includes/views/settings-page.php:177 includes/class-cocoman-frontend.php:87 includes/views/settings-page.php:177
+msgid "Always on"
+msgstr ""
+
+#: dist/cookie-consent-manager/includes/class-cocoman-frontend.php:88 includes/class-cocoman-frontend.php:88
+msgid "Read our"
+msgstr ""
+
+#: dist/cookie-consent-manager/includes/class-cocoman-frontend.php:89 includes/class-cocoman-frontend.php:89
+msgid "and"
+msgstr ""
+
+#: dist/cookie-consent-manager/includes/class-cocoman-frontend.php:90 dist/cookie-consent-manager/includes/class-cocoman-frontend.php:94 dist/cookie-consent-manager/includes/class-cocoman-frontend.php:184 includes/class-cocoman-frontend.php:90 includes/class-cocoman-frontend.php:94 includes/class-cocoman-frontend.php:184
+msgid "Cookie settings"
+msgstr ""
+
+#. translators: 1: provider domain, e.g. youtube.com 2: cookie category name, e.g. Marketing
+#: dist/cookie-consent-manager/includes/class-cocoman-frontend.php:92 includes/class-cocoman-frontend.php:92
+#, php-format
+msgid "This content from %1$s is blocked because it may set %2$s cookies."
+msgstr ""
+
+#: dist/cookie-consent-manager/includes/class-cocoman-frontend.php:93 includes/class-cocoman-frontend.php:93
+msgid "Allow and load"
+msgstr ""
+
+#: dist/cookie-consent-manager/includes/class-cocoman-frontend.php:95 includes/class-cocoman-frontend.php:95
+msgid "this provider"
+msgstr ""
+
+#: dist/cookie-consent-manager/includes/class-cocoman-settings.php:35 includes/class-cocoman-settings.php:35
+msgid "1 month"
+msgstr ""
+
+#: dist/cookie-consent-manager/includes/class-cocoman-settings.php:36 includes/class-cocoman-settings.php:36
+msgid "3 months"
+msgstr ""
+
+#: dist/cookie-consent-manager/includes/class-cocoman-settings.php:37 includes/class-cocoman-settings.php:37
+msgid "6 months"
+msgstr ""
+
+#: dist/cookie-consent-manager/includes/class-cocoman-settings.php:38 includes/class-cocoman-settings.php:38
+msgid "12 months"
+msgstr ""
+
+#: dist/cookie-consent-manager/includes/class-cocoman-settings.php:44 includes/class-cocoman-settings.php:44
+msgid "Keep forever (recommended for audits)"
+msgstr ""
+
+#: dist/cookie-consent-manager/includes/class-cocoman-settings.php:45 includes/class-cocoman-settings.php:45
+msgid "Delete entries older than 6 months"
+msgstr ""
+
+#: dist/cookie-consent-manager/includes/class-cocoman-settings.php:46 includes/class-cocoman-settings.php:46
+msgid "Delete entries older than 12 months"
+msgstr ""
+
+#: dist/cookie-consent-manager/includes/class-cocoman-settings.php:47 includes/class-cocoman-settings.php:47
+msgid "Delete entries older than 24 months"
+msgstr ""
+
+#: dist/cookie-consent-manager/includes/class-cocoman-settings.php:48 includes/class-cocoman-settings.php:48
+msgid "Delete entries older than 36 months"
+msgstr ""
+
+#: dist/cookie-consent-manager/includes/class-cocoman-settings.php:55 includes/class-cocoman-settings.php:55
+msgid "Necessary"
+msgstr ""
+
+#: dist/cookie-consent-manager/includes/class-cocoman-settings.php:56 includes/class-cocoman-settings.php:56
+msgid "Required for the site to work, such as security and remembering this choice. These can’t be turned off."
+msgstr ""
+
+#: dist/cookie-consent-manager/includes/class-cocoman-settings.php:60 dist/cookie-consent-manager/includes/views/settings-page.php:302 includes/class-cocoman-settings.php:60 includes/views/settings-page.php:302
+msgid "Preferences"
+msgstr ""
+
+#: dist/cookie-consent-manager/includes/class-cocoman-settings.php:61 includes/class-cocoman-settings.php:61
+msgid "Remember choices like language or region, and power embedded maps and booking tools."
+msgstr ""
+
+#: dist/cookie-consent-manager/includes/class-cocoman-settings.php:65 includes/class-cocoman-settings.php:65
+msgid "Analytics"
+msgstr ""
+
+#: dist/cookie-consent-manager/includes/class-cocoman-settings.php:66 includes/class-cocoman-settings.php:66
+msgid "Help us understand how visitors use the site so we can improve it."
+msgstr ""
+
+#: dist/cookie-consent-manager/includes/class-cocoman-settings.php:70 includes/class-cocoman-settings.php:70
+msgid "Marketing"
+msgstr ""
+
+#: dist/cookie-consent-manager/includes/class-cocoman-settings.php:71 includes/class-cocoman-settings.php:71
+msgid "Used to show relevant ads, measure campaigns, and load embedded videos and social content."
+msgstr ""
+
+#: dist/cookie-consent-manager/includes/class-cocoman-settings.php:79 includes/class-cocoman-settings.php:79
+msgid "Privacy Policy"
+msgstr ""
+
+#: dist/cookie-consent-manager/includes/class-cocoman-settings.php:80 includes/class-cocoman-settings.php:80
+msgid "Terms of Service"
+msgstr ""
+
+#: dist/cookie-consent-manager/includes/class-cocoman-settings.php:81 includes/class-cocoman-settings.php:81
+msgid "Disclaimer"
+msgstr ""
+
+#: dist/cookie-consent-manager/includes/class-cocoman-settings.php:166 includes/class-cocoman-settings.php:166
+msgid "We use cookies to run this site and, with your permission, for analytics and marketing. You can accept all, reject non-essential cookies, or choose which ones to allow."
+msgstr ""
+
+#: dist/cookie-consent-manager/includes/class-cocoman-settings.php:167 includes/class-cocoman-settings.php:167
+msgid "Accept All"
+msgstr ""
+
+#: dist/cookie-consent-manager/includes/class-cocoman-settings.php:168 includes/class-cocoman-settings.php:168
+msgid "Reject Non-Essential"
+msgstr ""
+
+#: dist/cookie-consent-manager/includes/class-cocoman-settings.php:169 includes/class-cocoman-settings.php:169
+msgid "Customize"
+msgstr ""
+
+#: dist/cookie-consent-manager/includes/class-cocoman-settings.php:170 includes/class-cocoman-settings.php:170
+msgid "Save Preferences"
+msgstr ""
+
+#: dist/cookie-consent-manager/includes/class-cocoman-settings.php:309 includes/class-cocoman-settings.php:309
+msgid "Script blocking patterns"
+msgstr ""
+
+#: dist/cookie-consent-manager/includes/class-cocoman-settings.php:310 includes/class-cocoman-settings.php:310
+msgid "Embed blocking patterns"
+msgstr ""
+
+#: dist/cookie-consent-manager/includes/class-cocoman-settings.php:321 dist/cookie-consent-manager/includes/views/settings-page.php:374 includes/class-cocoman-settings.php:321 includes/views/settings-page.php:374
+msgid "Script handle"
+msgstr ""
+
+#: dist/cookie-consent-manager/includes/views/log-page.php:22 includes/views/log-page.php:22
+msgid "Accepted all"
+msgstr ""
+
+#: dist/cookie-consent-manager/includes/views/log-page.php:23 includes/views/log-page.php:23
+msgid "Rejected"
+msgstr ""
+
+#: dist/cookie-consent-manager/includes/views/log-page.php:24 includes/views/log-page.php:24
+msgid "Customized"
+msgstr ""
+
+#: dist/cookie-consent-manager/includes/views/log-page.php:46 includes/views/log-page.php:46
+msgid "Audit trail of every consent decision: when it was made, what was allowed, how, and under which policy version. Export it if a regulator or client asks for proof."
+msgstr ""
+
+#: dist/cookie-consent-manager/includes/views/log-page.php:49 includes/views/log-page.php:49
+msgid "Export filtered CSV"
+msgstr ""
+
+#: dist/cookie-consent-manager/includes/views/log-page.php:49 includes/views/log-page.php:49
+msgid "Export CSV"
+msgstr ""
+
+#: dist/cookie-consent-manager/includes/views/log-page.php:56 includes/views/log-page.php:56
+msgid "This site appears to be behind Cloudflare, but the IP source is not set to Cloudflare. Consent logging may be rate-limited for all visitors."
+msgstr ""
+
+#: dist/cookie-consent-manager/includes/views/log-page.php:57 includes/views/log-page.php:57
+msgid "Fix it in Advanced settings"
+msgstr ""
+
+#: dist/cookie-consent-manager/includes/views/log-page.php:64 includes/views/log-page.php:64
+msgid "Total decisions"
+msgstr ""
+
+#. translators: %s: date
+#: dist/cookie-consent-manager/includes/views/log-page.php:70 includes/views/log-page.php:70
+#, php-format
+msgid "Since %s"
+msgstr ""
+
+#: dist/cookie-consent-manager/includes/views/log-page.php:72 includes/views/log-page.php:72
+msgid "No decisions yet"
+msgstr ""
+
+#. translators: %s: number of decisions
+#: dist/cookie-consent-manager/includes/views/log-page.php:84 includes/views/log-page.php:84
+#, php-format
+msgid "%s decision"
+msgid_plural "%s decisions"
+msgstr[0] ""
+msgstr[1] ""
+
+#: dist/cookie-consent-manager/includes/views/log-page.php:94 includes/views/log-page.php:94
+msgid "Region isn’t being recorded. If your site is behind Cloudflare or another geo-aware CDN, you can turn it on under Advanced settings."
+msgstr ""
+
+#: dist/cookie-consent-manager/includes/views/log-page.php:102 dist/cookie-consent-manager/includes/views/log-page.php:150 dist/cookie-consent-manager/includes/views/log-page.php:180 includes/views/log-page.php:102 includes/views/log-page.php:150 includes/views/log-page.php:180
+msgid "Consent ID"
+msgstr ""
+
+#: dist/cookie-consent-manager/includes/views/log-page.php:103 includes/views/log-page.php:103
+msgid "Full or partial ID"
+msgstr ""
+
+#: dist/cookie-consent-manager/includes/views/log-page.php:106 dist/cookie-consent-manager/includes/views/log-page.php:148 dist/cookie-consent-manager/includes/views/log-page.php:172 includes/views/log-page.php:106 includes/views/log-page.php:148 includes/views/log-page.php:172
+msgid "Decision"
+msgstr ""
+
+#: dist/cookie-consent-manager/includes/views/log-page.php:108 includes/views/log-page.php:108
+msgid "All"
+msgstr ""
+
+#: dist/cookie-consent-manager/includes/views/log-page.php:115 dist/cookie-consent-manager/includes/views/log-page.php:151 dist/cookie-consent-manager/includes/views/log-page.php:188 includes/views/log-page.php:115 includes/views/log-page.php:151 includes/views/log-page.php:188
+msgid "Region"
+msgstr ""
+
+#: dist/cookie-consent-manager/includes/views/log-page.php:119 includes/views/log-page.php:119
+msgid "From"
+msgstr ""
+
+#: dist/cookie-consent-manager/includes/views/log-page.php:123 includes/views/log-page.php:123
+msgid "To"
+msgstr ""
+
+#: dist/cookie-consent-manager/includes/views/log-page.php:127 includes/views/log-page.php:127
+msgid "Apply filters"
+msgstr ""
+
+#: dist/cookie-consent-manager/includes/views/log-page.php:129 includes/views/log-page.php:129
+msgid "Clear"
+msgstr ""
+
+#. translators: %s: number of entries
+#: dist/cookie-consent-manager/includes/views/log-page.php:137 includes/views/log-page.php:137
+#, php-format
+msgid "%s entry"
+msgid_plural "%s entries"
+msgstr[0] ""
+msgstr[1] ""
+
+#: dist/cookie-consent-manager/includes/views/log-page.php:139 includes/views/log-page.php:139
+msgid "filtered"
+msgstr ""
+
+#: dist/cookie-consent-manager/includes/views/log-page.php:147 dist/cookie-consent-manager/includes/views/log-page.php:171 includes/views/log-page.php:147 includes/views/log-page.php:171
+msgid "Date"
+msgstr ""
+
+#: dist/cookie-consent-manager/includes/views/log-page.php:149 dist/cookie-consent-manager/includes/views/log-page.php:173 includes/views/log-page.php:149 includes/views/log-page.php:173
+msgid "Allowed"
+msgstr ""
+
+#: dist/cookie-consent-manager/includes/views/log-page.php:152 dist/cookie-consent-manager/includes/views/log-page.php:189 includes/views/log-page.php:152 includes/views/log-page.php:189
+msgid "Policy"
+msgstr ""
+
+#: dist/cookie-consent-manager/includes/views/log-page.php:153 dist/cookie-consent-manager/includes/views/log-page.php:190 includes/views/log-page.php:153 includes/views/log-page.php:190
+msgid "IP hash"
+msgstr ""
+
+#: dist/cookie-consent-manager/includes/views/log-page.php:161 includes/views/log-page.php:161
+msgid "No entries match these filters"
+msgstr ""
+
+#: dist/cookie-consent-manager/includes/views/log-page.php:161 includes/views/log-page.php:161
+msgid "No consent decisions logged yet"
+msgstr ""
+
+#: dist/cookie-consent-manager/includes/views/log-page.php:162 includes/views/log-page.php:162
+msgid "Try a wider date range or clear the filters."
+msgstr ""
+
+#: dist/cookie-consent-manager/includes/views/log-page.php:162 includes/views/log-page.php:162
+msgid "Entries appear here as soon as visitors choose in the banner."
+msgstr ""
+
+#: dist/cookie-consent-manager/includes/views/log-page.php:183 includes/views/log-page.php:183
+msgid "Copy full consent ID"
+msgstr ""
+
+#: dist/cookie-consent-manager/includes/views/log-page.php:193 includes/views/log-page.php:193
+msgid "Copy full IP hash"
+msgstr ""
+
+#: dist/cookie-consent-manager/includes/views/log-page.php:204 includes/views/log-page.php:204
+msgid "Log pages"
+msgstr ""
+
+#: dist/cookie-consent-manager/includes/views/log-page.php:213 includes/views/log-page.php:213
+msgid "Previous"
+msgstr ""
+
+#: dist/cookie-consent-manager/includes/views/log-page.php:214 includes/views/log-page.php:214
+msgid "Next"
+msgstr ""
+
+#: dist/cookie-consent-manager/includes/views/partials/header.php:15 includes/views/partials/header.php:15
+msgid "Cookie Consent Manager"
+msgstr ""
+
+#: dist/cookie-consent-manager/includes/views/partials/header.php:15 includes/views/partials/header.php:15
+msgid "by Paul Potoki"
+msgstr ""
+
+#. translators: 1: plugin version 2: policy version
+#: dist/cookie-consent-manager/includes/views/partials/header.php:20 includes/views/partials/header.php:20
+#, php-format
+msgid "Version %1$s · Policy version %2$s"
+msgstr ""
+
+#: dist/cookie-consent-manager/includes/views/partials/header.php:28 includes/views/partials/header.php:28
+msgid "Cookie Consent sections"
+msgstr ""
+
+#: dist/cookie-consent-manager/includes/views/settings-page.php:14 includes/views/settings-page.php:14
+msgid "General"
+msgstr ""
+
+#: dist/cookie-consent-manager/includes/views/settings-page.php:15 includes/views/settings-page.php:15
+msgid "Appearance"
+msgstr ""
+
+#: dist/cookie-consent-manager/includes/views/settings-page.php:16 includes/views/settings-page.php:16
+msgid "Script & Embed Blocking"
+msgstr ""
+
+#: dist/cookie-consent-manager/includes/views/settings-page.php:17 includes/views/settings-page.php:17
+msgid "Legal Pages"
+msgstr ""
+
+#: dist/cookie-consent-manager/includes/views/settings-page.php:18 includes/views/settings-page.php:18
+msgid "Advanced"
+msgstr ""
+
+#: dist/cookie-consent-manager/includes/views/settings-page.php:47 dist/cookie-consent-manager/includes/views/settings-page.php:71 includes/views/settings-page.php:47 includes/views/settings-page.php:71
+msgid "Category"
+msgstr ""
+
+#: dist/cookie-consent-manager/includes/views/settings-page.php:61 includes/views/settings-page.php:61
+msgid "Remove row"
+msgstr ""
+
+#: dist/cookie-consent-manager/includes/views/settings-page.php:77 includes/views/settings-page.php:77
+msgid "No rows yet."
+msgstr ""
+
+#: dist/cookie-consent-manager/includes/views/settings-page.php:81 includes/views/settings-page.php:81
+msgid "Add row"
+msgstr ""
+
+#: dist/cookie-consent-manager/includes/views/settings-page.php:84 dist/cookie-consent-manager/includes/views/settings-page.php:390 includes/views/settings-page.php:84 includes/views/settings-page.php:390
+msgid "Restore defaults"
+msgstr ""
+
+#. translators: %s: new policy version
+#: dist/cookie-consent-manager/includes/views/settings-page.php:115 includes/views/settings-page.php:115
+#, php-format
+msgid "Policy version is now %s. Every visitor will be asked for consent again."
+msgstr ""
+
+#: dist/cookie-consent-manager/includes/views/settings-page.php:123 includes/views/settings-page.php:123
+msgid "Settings sections"
+msgstr ""
+
+#: dist/cookie-consent-manager/includes/views/settings-page.php:127 includes/views/settings-page.php:127
+msgid "Needs attention"
+msgstr ""
+
+#: dist/cookie-consent-manager/includes/views/settings-page.php:137 includes/views/settings-page.php:137
+msgid "Banner message"
+msgstr ""
+
+#: dist/cookie-consent-manager/includes/views/settings-page.php:138 includes/views/settings-page.php:138
+msgid "What visitors read before choosing. Changing it asks every visitor for consent again."
+msgstr ""
+
+#: dist/cookie-consent-manager/includes/views/settings-page.php:141 includes/views/settings-page.php:141
+msgid "Message"
+msgstr ""
+
+#: dist/cookie-consent-manager/includes/views/settings-page.php:143 includes/views/settings-page.php:143
+msgid "Basic HTML such as links and bold text is allowed."
+msgstr ""
+
+#: dist/cookie-consent-manager/includes/views/settings-page.php:148 includes/views/settings-page.php:148
+msgid "“Accept all” button"
+msgstr ""
+
+#: dist/cookie-consent-manager/includes/views/settings-page.php:149 includes/views/settings-page.php:149
+msgid "“Reject” button"
+msgstr ""
+
+#: dist/cookie-consent-manager/includes/views/settings-page.php:150 includes/views/settings-page.php:150
+msgid "“Customize” button"
+msgstr ""
+
+#: dist/cookie-consent-manager/includes/views/settings-page.php:151 includes/views/settings-page.php:151
+msgid "“Save preferences” button"
+msgstr ""
+
+#: dist/cookie-consent-manager/includes/views/settings-page.php:165 includes/views/settings-page.php:165
+msgid "Cookie categories"
+msgstr ""
+
+#: dist/cookie-consent-manager/includes/views/settings-page.php:166 includes/views/settings-page.php:166
+msgid "Visitors switch these on or off individually. Hide a category your site doesn’t use — “Accept all” never grants a hidden category."
+msgstr ""
+
+#: dist/cookie-consent-manager/includes/views/settings-page.php:179 includes/views/settings-page.php:179
+msgid "Show in banner"
+msgstr ""
+
+#: dist/cookie-consent-manager/includes/views/settings-page.php:184 includes/views/settings-page.php:184
+msgid "Label"
+msgstr ""
+
+#: dist/cookie-consent-manager/includes/views/settings-page.php:188 includes/views/settings-page.php:188
+msgid "Description"
+msgstr ""
+
+#: dist/cookie-consent-manager/includes/views/settings-page.php:199 includes/views/settings-page.php:199
+msgid "Consent duration"
+msgstr ""
+
+#: dist/cookie-consent-manager/includes/views/settings-page.php:200 includes/views/settings-page.php:200
+msgid "How long a visitor’s choice lasts, counted from when they made it. After that they are asked again."
+msgstr ""
+
+#: dist/cookie-consent-manager/includes/views/settings-page.php:203 includes/views/settings-page.php:203
+msgid "Ask again after"
+msgstr ""
+
+#: dist/cookie-consent-manager/includes/views/settings-page.php:212 includes/views/settings-page.php:212
+msgid "Ask everyone again now"
+msgstr ""
+
+#: dist/cookie-consent-manager/includes/views/settings-page.php:213 includes/views/settings-page.php:213
+msgid "Use this after adding a new tracker or changing how you use cookies. Bumps the policy version so existing choices no longer count."
+msgstr ""
+
+#: dist/cookie-consent-manager/includes/views/settings-page.php:215 includes/views/settings-page.php:215
+msgid "Re-prompt all visitors"
+msgstr ""
+
+#: dist/cookie-consent-manager/includes/views/settings-page.php:226 includes/views/settings-page.php:226
+msgid "Layout"
+msgstr ""
+
+#: dist/cookie-consent-manager/includes/views/settings-page.php:227 includes/views/settings-page.php:227
+msgid "On phones every layout becomes a full-width panel with large, stacked buttons."
+msgstr ""
+
+#: dist/cookie-consent-manager/includes/views/settings-page.php:230 includes/views/settings-page.php:230
+msgid "Banner position"
+msgstr ""
+
+#: dist/cookie-consent-manager/includes/views/settings-page.php:233 includes/views/settings-page.php:233
+msgid "Bottom bar"
+msgstr ""
+
+#: dist/cookie-consent-manager/includes/views/settings-page.php:234 includes/views/settings-page.php:234
+msgid "Top bar"
+msgstr ""
+
+#: dist/cookie-consent-manager/includes/views/settings-page.php:235 includes/views/settings-page.php:235
+msgid "Card, bottom left"
+msgstr ""
+
+#: dist/cookie-consent-manager/includes/views/settings-page.php:236 includes/views/settings-page.php:236
+msgid "Card, bottom right"
+msgstr ""
+
+#: dist/cookie-consent-manager/includes/views/settings-page.php:248 includes/views/settings-page.php:248
+msgid "Content width"
+msgstr ""
+
+#: dist/cookie-consent-manager/includes/views/settings-page.php:250 includes/views/settings-page.php:250
+msgid "Full width"
+msgstr ""
+
+#: dist/cookie-consent-manager/includes/views/settings-page.php:251 includes/views/settings-page.php:251
+msgid "Centred"
+msgstr ""
+
+#: dist/cookie-consent-manager/includes/views/settings-page.php:253 includes/views/settings-page.php:253
+msgid "For the top and bottom bars: spread the message and buttons edge to edge, or keep them in a centred column on wide screens."
+msgstr ""
+
+#: dist/cookie-consent-manager/includes/views/settings-page.php:259 includes/views/settings-page.php:259
+msgid "Colours"
+msgstr ""
+
+#: dist/cookie-consent-manager/includes/views/settings-page.php:260 includes/views/settings-page.php:260
+msgid "Button text automatically switches between black and white for readable contrast."
+msgstr ""
+
+#: dist/cookie-consent-manager/includes/views/settings-page.php:265 includes/views/settings-page.php:265
+msgid "Background"
+msgstr ""
+
+#: dist/cookie-consent-manager/includes/views/settings-page.php:266 includes/views/settings-page.php:266
+msgid "Text"
+msgstr ""
+
+#: dist/cookie-consent-manager/includes/views/settings-page.php:267 includes/views/settings-page.php:267
+msgid "Buttons & accents"
+msgstr ""
+
+#: dist/cookie-consent-manager/includes/views/settings-page.php:281 includes/views/settings-page.php:281
+msgid "Cookie settings button"
+msgstr ""
+
+#: dist/cookie-consent-manager/includes/views/settings-page.php:282 includes/views/settings-page.php:282
+msgid "A small round button that appears after a visitor has chosen, so they can change or withdraw consent at any time."
+msgstr ""
+
+#: dist/cookie-consent-manager/includes/views/settings-page.php:284 includes/views/settings-page.php:284
+msgid "Show the floating cookie settings button"
+msgstr ""
+
+#: dist/cookie-consent-manager/includes/views/settings-page.php:284 includes/views/settings-page.php:284
+msgid "If you turn this off, add a “Cookie settings” link to your footer instead (see Legal Pages)."
+msgstr ""
+
+#: dist/cookie-consent-manager/includes/views/settings-page.php:286 includes/views/settings-page.php:286
+msgid "Corner"
+msgstr ""
+
+#: dist/cookie-consent-manager/includes/views/settings-page.php:287 includes/views/settings-page.php:287
+msgid "Button corner"
+msgstr ""
+
+#: dist/cookie-consent-manager/includes/views/settings-page.php:288 includes/views/settings-page.php:288
+msgid "Bottom left"
+msgstr ""
+
+#: dist/cookie-consent-manager/includes/views/settings-page.php:289 includes/views/settings-page.php:289
+msgid "Bottom right"
+msgstr ""
+
+#: dist/cookie-consent-manager/includes/views/settings-page.php:298 includes/views/settings-page.php:298
+msgid "Live preview"
+msgstr ""
+
+#: dist/cookie-consent-manager/includes/views/settings-page.php:300 includes/views/settings-page.php:300
+msgid "Preview state"
+msgstr ""
+
+#: dist/cookie-consent-manager/includes/views/settings-page.php:301 includes/views/settings-page.php:301
+msgid "Banner"
+msgstr ""
+
+#: dist/cookie-consent-manager/includes/views/settings-page.php:303 includes/views/settings-page.php:303
+msgid "Button"
+msgstr ""
+
+#: dist/cookie-consent-manager/includes/views/settings-page.php:305 includes/views/settings-page.php:305
+msgid "Preview device"
+msgstr ""
+
+#: dist/cookie-consent-manager/includes/views/settings-page.php:306 dist/cookie-consent-manager/includes/views/settings-page.php:308 includes/views/settings-page.php:306 includes/views/settings-page.php:308
+msgid "Desktop"
+msgstr ""
+
+#: dist/cookie-consent-manager/includes/views/settings-page.php:310 dist/cookie-consent-manager/includes/views/settings-page.php:312 includes/views/settings-page.php:310 includes/views/settings-page.php:312
+msgid "Mobile"
+msgstr ""
+
+#: dist/cookie-consent-manager/includes/views/settings-page.php:329 includes/views/settings-page.php:329
+msgid "Click the buttons in the preview to move between states. Nothing is saved until you press Save changes."
+msgstr ""
+
+#: dist/cookie-consent-manager/includes/views/settings-page.php:340 includes/views/settings-page.php:340
+msgid "Some blocked items can never be allowed"
+msgstr ""
+
+#: dist/cookie-consent-manager/includes/views/settings-page.php:341 includes/views/settings-page.php:341
+msgid "These rules point at a category that is hidden from the banner, so visitors have no way to switch them on. Show the category under General, or move the rule to a visible category."
+msgstr ""
+
+#: dist/cookie-consent-manager/includes/views/settings-page.php:352 includes/views/settings-page.php:352
+msgid "Automatic script blocking"
+msgstr ""
+
+#: dist/cookie-consent-manager/includes/views/settings-page.php:353 includes/views/settings-page.php:353
+msgid "Scans each page for known tracker scripts and keeps them switched off until the visitor allows their category. A pattern is matched against an external script’s address or an inline script’s code."
+msgstr ""
+
+#: dist/cookie-consent-manager/includes/views/settings-page.php:355 includes/views/settings-page.php:355
+msgid "Block matching scripts"
+msgstr ""
+
+#: dist/cookie-consent-manager/includes/views/settings-page.php:356 includes/views/settings-page.php:356
+msgid "Pattern"
+msgstr ""
+
+#: dist/cookie-consent-manager/includes/views/settings-page.php:357 includes/views/settings-page.php:357
+msgid "Google Tag Manager (googletagmanager.com/gtm.js) is held back until Analytics is allowed. Once it loads, the tags inside the container are controlled by Google Consent Mode, so tags that aren’t built for Consent Mode (e.g. a Meta Pixel added as a custom HTML tag) also run for visitors who refused Marketing. Give those tags a consent requirement in GTM, or move the gtm.js pattern to Marketing so the whole container waits for Marketing consent."
+msgstr ""
+
+#: dist/cookie-consent-manager/includes/views/settings-page.php:362 includes/views/settings-page.php:362
+msgid "Embed blocking"
+msgstr ""
+
+#: dist/cookie-consent-manager/includes/views/settings-page.php:363 includes/views/settings-page.php:363
+msgid "YouTube videos, maps and other embedded frames set their own cookies. Matching embeds show a placeholder with an “Allow and load” button until their category is allowed."
+msgstr ""
+
+#: dist/cookie-consent-manager/includes/views/settings-page.php:365 includes/views/settings-page.php:365
+msgid "Block matching embeds"
+msgstr ""
+
+#: dist/cookie-consent-manager/includes/views/settings-page.php:366 includes/views/settings-page.php:366
+msgid "Embed address contains"
+msgstr ""
+
+#: dist/cookie-consent-manager/includes/views/settings-page.php:371 includes/views/settings-page.php:371
+msgid "Manual script mapping"
+msgstr ""
+
+#: dist/cookie-consent-manager/includes/views/settings-page.php:372 includes/views/settings-page.php:372
+msgid "For scripts loaded with wp_enqueue_script(). Enter the script handle and the category that must be allowed before it runs. Its inline “before” and “after” code is held back with it."
+msgstr ""
+
+#: dist/cookie-consent-manager/includes/views/settings-page.php:379 includes/views/settings-page.php:379
+msgid "Cookie clean-up"
+msgstr ""
+
+#: dist/cookie-consent-manager/includes/views/settings-page.php:380 includes/views/settings-page.php:380
+msgid "When a visitor refuses or withdraws a category, these cookies are deleted from their browser and the page reloads so the trackers stop. One name per line; use * as a wildcard (e.g. _ga_*). Cookies set on other companies’ domains can’t be deleted by any website."
+msgstr ""
+
+#: dist/cookie-consent-manager/includes/views/settings-page.php:398 includes/views/settings-page.php:398
+msgid "Legal page links"
+msgstr ""
+
+#: dist/cookie-consent-manager/includes/views/settings-page.php:399 includes/views/settings-page.php:399
+msgid "Shown under the banner message. Pick a page or paste an address; a custom address wins if both are set. Links left empty are simply not shown."
+msgstr ""
+
+#: dist/cookie-consent-manager/includes/views/settings-page.php:410 includes/views/settings-page.php:410
+msgid "Page"
+msgstr ""
+
+#: dist/cookie-consent-manager/includes/views/settings-page.php:415 includes/views/settings-page.php:415
+msgid "— Select a page —"
+msgstr ""
+
+#: dist/cookie-consent-manager/includes/views/settings-page.php:422 includes/views/settings-page.php:422
+msgid "Or custom address"
+msgstr ""
+
+#: dist/cookie-consent-manager/includes/views/settings-page.php:426 includes/views/settings-page.php:426
+msgid "Link text"
+msgstr ""
+
+#: dist/cookie-consent-manager/includes/views/settings-page.php:431 includes/views/settings-page.php:431
+msgid "If nothing is set here, the page chosen under Settings → Privacy is used."
+msgstr ""
+
+#: dist/cookie-consent-manager/includes/views/settings-page.php:440 includes/views/settings-page.php:440
+msgid "“Cookie settings” link"
+msgstr ""
+
+#: dist/cookie-consent-manager/includes/views/settings-page.php:441 includes/views/settings-page.php:441
+msgid "Visitors must be able to change their mind as easily as they agreed. Besides the floating button, you can add a link anywhere:"
+msgstr ""
+
+#: dist/cookie-consent-manager/includes/views/settings-page.php:445 includes/views/settings-page.php:445
+msgid "Shortcode (footer widget, Elementor shortcode widget)"
+msgstr ""
+
+#: dist/cookie-consent-manager/includes/views/settings-page.php:447 dist/cookie-consent-manager/includes/views/settings-page.php:452 includes/views/settings-page.php:447 includes/views/settings-page.php:452
+msgid "Copy"
+msgstr ""
+
+#: dist/cookie-consent-manager/includes/views/settings-page.php:450 includes/views/settings-page.php:450
+msgid "Menu item or button link (custom URL). Old #ccm-preferences links keep working."
+msgstr ""
+
+#: dist/cookie-consent-manager/includes/views/settings-page.php:462 includes/views/settings-page.php:462
+msgid "Visitor IP address"
+msgstr ""
+
+#: dist/cookie-consent-manager/includes/views/settings-page.php:463 includes/views/settings-page.php:463
+msgid "Used for spam protection on the consent log and stored only as an anonymised, one-way hash. Choose how this site receives visitors."
+msgstr ""
+
+#: dist/cookie-consent-manager/includes/views/settings-page.php:468 includes/views/settings-page.php:468
+msgid "This site appears to be behind Cloudflare. Choose “Cloudflare” below — otherwise every visitor looks like they come from a handful of Cloudflare addresses, and consent logging gets rate-limited for everyone."
+msgstr ""
+
+#: dist/cookie-consent-manager/includes/views/settings-page.php:472 includes/views/settings-page.php:472
+msgid "Cloudflare headers are present, but this request didn’t arrive from a Cloudflare address — your host probably has another proxy in front of WordPress. Ask your host which header carries the visitor IP, or choose “Another proxy or load balancer”."
+msgstr ""
+
+#: dist/cookie-consent-manager/includes/views/settings-page.php:477 includes/views/settings-page.php:477
+msgid "IP source"
+msgstr ""
+
+#: dist/cookie-consent-manager/includes/views/settings-page.php:480 includes/views/settings-page.php:480
+msgid "Direct connection"
+msgstr ""
+
+#: dist/cookie-consent-manager/includes/views/settings-page.php:480 includes/views/settings-page.php:480
+msgid "Visitors connect straight to your server. Safest default."
+msgstr ""
+
+#: dist/cookie-consent-manager/includes/views/settings-page.php:481 includes/views/settings-page.php:481
+msgid "Cloudflare"
+msgstr ""
+
+#: dist/cookie-consent-manager/includes/views/settings-page.php:481 includes/views/settings-page.php:481
+msgid "Reads CF-Connecting-IP, but only when the request genuinely comes from Cloudflare’s network."
+msgstr ""
+
+#: dist/cookie-consent-manager/includes/views/settings-page.php:482 includes/views/settings-page.php:482
+msgid "Another proxy or load balancer"
+msgstr ""
+
+#: dist/cookie-consent-manager/includes/views/settings-page.php:482 includes/views/settings-page.php:482
+msgid "Reads the last X-Forwarded-For entry (the one your own proxy adds)."
+msgstr ""
+
+#: dist/cookie-consent-manager/includes/views/settings-page.php:494 includes/views/settings-page.php:494
+msgid "Record the visitor’s country in the log"
+msgstr ""
+
+#: dist/cookie-consent-manager/includes/views/settings-page.php:494 includes/views/settings-page.php:494
+msgid "Reads the country header your CDN adds (e.g. Cloudflare’s CF-IPCountry). Only turn this on if the site really sits behind such a CDN, otherwise visitors could fake it."
+msgstr ""
+
+#: dist/cookie-consent-manager/includes/views/settings-page.php:499 includes/views/settings-page.php:499
+msgid "Consent log retention"
+msgstr ""
+
+#: dist/cookie-consent-manager/includes/views/settings-page.php:500 includes/views/settings-page.php:500
+msgid "Old entries are removed by a daily background task."
+msgstr ""
+
+#: dist/cookie-consent-manager/includes/views/settings-page.php:503 includes/views/settings-page.php:503
+msgid "Retention"
+msgstr ""
+
+#: dist/cookie-consent-manager/includes/views/settings-page.php:514 includes/views/settings-page.php:514
+msgid "Uninstall"
+msgstr ""
+
+#: dist/cookie-consent-manager/includes/views/settings-page.php:516 includes/views/settings-page.php:516
+msgid "Delete all settings and the consent log when the plugin is deleted"
+msgstr ""
+
+#: dist/cookie-consent-manager/includes/views/settings-page.php:516 includes/views/settings-page.php:516
+msgid "Leave this off if you may need the consent log for a compliance review after removing the plugin."
+msgstr ""
+
+#: dist/cookie-consent-manager/includes/views/settings-page.php:521 includes/views/settings-page.php:521
+msgid "Developer reference"
+msgstr ""
+
+#: dist/cookie-consent-manager/includes/views/settings-page.php:539 includes/views/settings-page.php:539
+msgid "Save changes"
+msgstr ""

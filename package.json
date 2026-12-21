@@ -1,0 +1,19 @@
+{
+  "name": "cookie-consent-manager",
+  "version": "1.1.1",
+  "private": true,
+  "description": "Development tooling for the Cookie Consent Manager WordPress plugin. Not shipped with the plugin.",
+  "license": "GPL-2.0-or-later",
+  "scripts": {
+    "build:js": "terser assets/js/cocoman-early.js --compress --mangle --comments false --output assets/js/cocoman-early.min.js",
+    "build:pot": "php tools/make-pot.php",
+    "build": "npm run build:js && npm run build:pot && node tools/check-build.js",
+    "check": "node tools/check-build.js",
+    "test": "php tests/run.php && node tests/engine.test.js",
+    "package": "npm run build && npm test && node tools/package.js"
+  },
+  "devDependencies": {
+    "jsdom": "^24.1.3",
+    "terser": "^5.36.0"
+  }
+}

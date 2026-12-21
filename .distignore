@@ -1,0 +1,11 @@
+# Development files that are not part of the released plugin.
+# Used by tools/package.js (and by `wp dist-archive` if you use WP-CLI).
+/.git
+/.gitignore
+/.distignore
+/node_modules
+/dist
+/tests
+/tools
+/package.json
+/package-lock.json

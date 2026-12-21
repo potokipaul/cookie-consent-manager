@@ -1,6 +1,7 @@
+/node_modules
+/dist
 .DS_Store
 Thumbs.db
-node_modules/
 vendor/
 *.log
 *.zip
