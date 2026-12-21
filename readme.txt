@@ -136,6 +136,8 @@ Changed
   cocoman_rate_limit filter.
 * Script Blocking now explains how Google Tag Manager is handled and
   what to do about tags in a container that don't support Consent Mode.
+* "Visit plugin site" now links to the plugin's page at
+  potokipaul.com/portfolio/cookie-consent-manager/ and opens in a new tab.
 
 New
 * Translation template (languages/cookie-consent-manager.pot).

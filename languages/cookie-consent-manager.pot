@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Cookie Consent Manager by Paul Potoki 1.1.1\n"
 "Report-Msgid-Bugs-To: https://potokipaul.com\n"
-"POT-Creation-Date: 2026-12-21 15:39+0000\n"
+"POT-Creation-Date: 2026-12-21 15:58+0000\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -14,7 +14,7 @@ msgstr ""
 "X-Domain: cookie-consent-manager\n"
 
 #. Plugin Name of the plugin
-#: cookie-consent-manager.php dist/cookie-consent-manager/includes/class-cocoman-admin.php:54 dist/cookie-consent-manager/includes/class-cocoman-admin.php:107 includes/class-cocoman-admin.php:55 includes/class-cocoman-admin.php:125
+#: cookie-consent-manager.php dist/cookie-consent-manager/includes/class-cocoman-admin.php:55 dist/cookie-consent-manager/includes/class-cocoman-admin.php:125 includes/class-cocoman-admin.php:55 includes/class-cocoman-admin.php:125
 msgid "Cookie Consent Manager by Paul Potoki"
 msgstr ""
 
@@ -38,51 +38,51 @@ msgstr ""
 msgid "https://potokipaul.com"
 msgstr ""
 
-#: dist/cookie-consent-manager/includes/class-cocoman-admin.php:44 dist/cookie-consent-manager/includes/class-cocoman-admin.php:45 includes/class-cocoman-admin.php:45 includes/class-cocoman-admin.php:46
+#: dist/cookie-consent-manager/includes/class-cocoman-admin.php:45 dist/cookie-consent-manager/includes/class-cocoman-admin.php:46 includes/class-cocoman-admin.php:45 includes/class-cocoman-admin.php:46
 msgid "Cookie Consent"
 msgstr ""
 
-#: dist/cookie-consent-manager/includes/class-cocoman-admin.php:55 dist/cookie-consent-manager/includes/class-cocoman-admin.php:89 dist/cookie-consent-manager/includes/views/partials/header.php:30 includes/class-cocoman-admin.php:56 includes/class-cocoman-admin.php:90 includes/views/partials/header.php:30
+#: dist/cookie-consent-manager/includes/class-cocoman-admin.php:56 dist/cookie-consent-manager/includes/class-cocoman-admin.php:90 dist/cookie-consent-manager/includes/views/partials/header.php:30 includes/class-cocoman-admin.php:56 includes/class-cocoman-admin.php:90 includes/views/partials/header.php:30
 msgid "Settings"
 msgstr ""
 
-#: dist/cookie-consent-manager/includes/class-cocoman-admin.php:62 dist/cookie-consent-manager/includes/class-cocoman-admin.php:63 dist/cookie-consent-manager/includes/class-cocoman-admin.php:90 dist/cookie-consent-manager/includes/views/partials/header.php:33 includes/class-cocoman-admin.php:63 includes/class-cocoman-admin.php:64 includes/class-cocoman-admin.php:91 includes/views/partials/header.php:33
+#: dist/cookie-consent-manager/includes/class-cocoman-admin.php:63 dist/cookie-consent-manager/includes/class-cocoman-admin.php:64 dist/cookie-consent-manager/includes/class-cocoman-admin.php:91 dist/cookie-consent-manager/includes/views/partials/header.php:33 includes/class-cocoman-admin.php:63 includes/class-cocoman-admin.php:64 includes/class-cocoman-admin.php:91 includes/views/partials/header.php:33
 msgid "Consent Log"
 msgstr ""
 
-#: dist/cookie-consent-manager/includes/class-cocoman-admin.php:103 includes/class-cocoman-admin.php:121
+#: dist/cookie-consent-manager/includes/class-cocoman-admin.php:121 includes/class-cocoman-admin.php:121
 msgid "Cookie Consent Manager stores each visitor’s cookie choice so it can be respected and, if required, proven. Adapt the text below to your site."
 msgstr ""
 
-#: dist/cookie-consent-manager/includes/class-cocoman-admin.php:104 includes/class-cocoman-admin.php:122
+#: dist/cookie-consent-manager/includes/class-cocoman-admin.php:122 includes/class-cocoman-admin.php:122
 msgid "Suggested text:"
 msgstr ""
 
-#: dist/cookie-consent-manager/includes/class-cocoman-admin.php:105 includes/class-cocoman-admin.php:123
+#: dist/cookie-consent-manager/includes/class-cocoman-admin.php:123 includes/class-cocoman-admin.php:123
 msgid "When you choose which cookies to allow, we store your choice in a cookie named “cocoman_consent” in your browser for up to 12 months (by default 3 months). We also keep a record of the choice on our server to demonstrate consent: a random consent ID, the date and time, the categories you allowed, the page address (without any query string), your browser’s user-agent string, the country your request came from where our hosting provider supplies it, and a one-way hash of your partially anonymised IP address. The full IP address is never stored. You can change or withdraw your choice at any time using the cookie settings button or link on our site."
 msgstr ""
 
-#: dist/cookie-consent-manager/includes/class-cocoman-admin.php:141 includes/class-cocoman-admin.php:159
+#: dist/cookie-consent-manager/includes/class-cocoman-admin.php:159 includes/class-cocoman-admin.php:159
 msgid "Ask every visitor for consent again? Existing choices will no longer count."
 msgstr ""
 
-#: dist/cookie-consent-manager/includes/class-cocoman-admin.php:142 includes/class-cocoman-admin.php:160
+#: dist/cookie-consent-manager/includes/class-cocoman-admin.php:160 includes/class-cocoman-admin.php:160
 msgid "Replace this list with the built-in defaults?"
 msgstr ""
 
-#: dist/cookie-consent-manager/includes/class-cocoman-admin.php:143 includes/class-cocoman-admin.php:161
+#: dist/cookie-consent-manager/includes/class-cocoman-admin.php:161 includes/class-cocoman-admin.php:161
 msgid "You have unsaved changes"
 msgstr ""
 
-#: dist/cookie-consent-manager/includes/class-cocoman-admin.php:144 includes/class-cocoman-admin.php:162
+#: dist/cookie-consent-manager/includes/class-cocoman-admin.php:162 includes/class-cocoman-admin.php:162
 msgid "All changes saved"
 msgstr ""
 
-#: dist/cookie-consent-manager/includes/class-cocoman-admin.php:145 includes/class-cocoman-admin.php:163
+#: dist/cookie-consent-manager/includes/class-cocoman-admin.php:163 includes/class-cocoman-admin.php:163
 msgid "Copied"
 msgstr ""
 
-#: dist/cookie-consent-manager/includes/class-cocoman-admin.php:346 dist/cookie-consent-manager/includes/class-cocoman-compat.php:165 includes/class-cocoman-admin.php:364 includes/class-cocoman-compat.php:165
+#: dist/cookie-consent-manager/includes/class-cocoman-admin.php:364 dist/cookie-consent-manager/includes/class-cocoman-compat.php:165 includes/class-cocoman-admin.php:364 includes/class-cocoman-compat.php:165
 msgid "Sorry, you are not allowed to do that."
 msgstr ""
 
