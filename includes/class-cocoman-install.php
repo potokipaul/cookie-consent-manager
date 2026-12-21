@@ -7,10 +7,15 @@ if ( ! defined( 'ABSPATH' ) ) exit;
  */
 class Cocoman_Install {
 
-	const DB_VERSION_OPTION = 'cocoman_db_version';
-	const CRON_HOOK         = 'cocoman_daily_maintenance';
+	const DB_VERSION_OPTION      = 'cocoman_db_version';
+	const CRON_HOOK              = 'cocoman_daily_maintenance';
+	const MIGRATION_ERROR_OPTION = 'cocoman_migration_error';
+
+	/** Set when this run could not copy the 1.0.x / 0.1.x consent log. */
+	protected static $migration_failed = false;
 
 	public static function register_hooks() {
+		add_action( 'admin_notices', array( __CLASS__, 'migration_notice' ) );
 		// Upgrades run on init (not plugins_loaded) because settings
 		// defaults are translated strings.
 		add_action( 'init', array( __CLASS__, 'maybe_upgrade' ), 5 );
@@ -60,7 +65,7 @@ class Cocoman_Install {
 
 	public static function maybe_upgrade() {
 		$version = (string) get_option( self::DB_VERSION_OPTION );
-		if ( 'migration-incomplete' === $version && get_transient( 'cocoman_migration_wait' ) ) {
+		if ( 'migration-incomplete' === $version && COCOMAN_VERSION === get_transient( 'cocoman_migration_wait' ) ) {
 			return;
 		}
 		if ( $version !== COCOMAN_DB_VERSION ) {
@@ -72,7 +77,8 @@ class Cocoman_Install {
 	 * Idempotent: safe on fresh installs, re-activation and upgrades.
 	 */
 	public static function install() {
-		$migrated = self::migrate_legacy_prefix();
+		self::$migration_failed = false;
+		$migrated               = self::migrate_legacy_prefix();
 
 		Cocoman_DB::create_table();
 
@@ -99,7 +105,9 @@ class Cocoman_Install {
 			wp_schedule_event( time() + HOUR_IN_SECONDS, 'daily', self::CRON_HOOK );
 		}
 
-		if ( 'migration-incomplete' !== get_option( self::DB_VERSION_OPTION ) ) {
+		// A failed log copy leaves the version at "migration-incomplete" so
+		// it is retried; a successful retry clears it.
+		if ( ! self::$migration_failed ) {
 			update_option( self::DB_VERSION_OPTION, COCOMAN_DB_VERSION );
 		}
 
@@ -159,18 +167,28 @@ class Cocoman_Install {
 			// table is kept and the copy is retried on the next upgrade run.
 			// phpcs:disable WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared
 			Cocoman_DB::create_table();
-			$cols      = 'consent_uuid, created_at, created_at_utc, ip_hash, region, categories, policy_version, consent_method, user_agent, page_url';
+			// Copy only the columns the old table really has: 0.1.x tables
+			// have no created_at_utc (their rows are local time, which the
+			// column's default of 0 records correctly).
+			$wanted    = array( 'consent_uuid', 'created_at', 'created_at_utc', 'ip_hash', 'region', 'categories', 'policy_version', 'consent_method', 'user_agent', 'page_url' );
+			$have      = array_map( 'strtolower', (array) $wpdb->get_col( "SHOW COLUMNS FROM `$old_table`" ) );
+			$cols      = implode( ', ', array_intersect( $wanted, $have ) );
 			$old_count = (int) $wpdb->get_var( "SELECT COUNT(*) FROM `$old_table`" );
 			$before    = (int) $wpdb->get_var( "SELECT COUNT(*) FROM `$new_table`" );
 			$wpdb->query( "INSERT INTO `$new_table` ( $cols ) SELECT $cols FROM `$old_table` ORDER BY id ASC" );
+			$error = $wpdb->last_error;
 			$after = (int) $wpdb->get_var( "SELECT COUNT(*) FROM `$new_table`" );
 			if ( $after - $before === $old_count ) {
 				$wpdb->query( "DROP TABLE IF EXISTS `$old_table`" );
+				delete_option( self::MIGRATION_ERROR_OPTION );
 			} else {
 				// Undo the partial copy so a retry can't create duplicates.
 				$wpdb->query( $wpdb->prepare( "DELETE FROM `$new_table` WHERE id > %d", (int) $wpdb->get_var( "SELECT MAX(id) FROM `$new_table`" ) - ( $after - $before ) ) );
+				self::$migration_failed = true;
 				update_option( self::DB_VERSION_OPTION, 'migration-incomplete' );
-				set_transient( 'cocoman_migration_wait', 1, HOUR_IN_SECONDS ); // Retry at most hourly.
+				update_option( self::MIGRATION_ERROR_OPTION, array( 'old_count' => $old_count, 'error' => (string) $error ), false );
+				// Retry at most hourly, but straight away after a plugin update.
+				set_transient( 'cocoman_migration_wait', COCOMAN_VERSION, HOUR_IN_SECONDS );
 				return $did;
 			}
 			// phpcs:enable
@@ -182,6 +200,39 @@ class Cocoman_Install {
 		}
 
 		return $did;
+	}
+
+	/**
+	 * Tells administrators when the old consent log could not be copied
+	 * yet, so an empty log screen is never mistaken for lost data. The old
+	 * table is kept untouched until the copy succeeds.
+	 */
+	public static function migration_notice() {
+		if ( ! current_user_can( 'manage_options' ) || 'migration-incomplete' !== get_option( self::DB_VERSION_OPTION ) ) {
+			return;
+		}
+		global $wpdb;
+		$info = (array) get_option( self::MIGRATION_ERROR_OPTION, array() );
+		?>
+		<div class="notice notice-warning">
+			<p>
+				<strong><?php esc_html_e( 'Cookie Consent Manager: your earlier consent log has not been moved yet.', 'cookie-consent-manager' ); ?></strong>
+				<?php
+				printf(
+					/* translators: 1: number of entries, 2: database table name */
+					esc_html__( '%1$s entries are safe in the table %2$s and will appear in the Consent Log once they are copied. The copy is retried automatically every hour.', 'cookie-consent-manager' ),
+					esc_html( number_format_i18n( isset( $info['old_count'] ) ? (int) $info['old_count'] : 0 ) ),
+					'<code>' . esc_html( $wpdb->prefix . 'ccm_consent_logs' ) . '</code>'
+				);
+				if ( ! empty( $info['error'] ) ) {
+					echo '<br>';
+					/* translators: %s: database error message */
+					printf( esc_html__( 'Database error: %s', 'cookie-consent-manager' ), '<code>' . esc_html( $info['error'] ) . '</code>' );
+				}
+				?>
+			</p>
+		</div>
+		<?php
 	}
 
 	/**

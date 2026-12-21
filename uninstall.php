@@ -25,7 +25,7 @@ function cocoman_uninstall_site() {
 	foreach ( array( 'cocoman_consent_logs', 'ccm_consent_logs' ) as $cocoman_table ) {
 		$wpdb->query( 'DROP TABLE IF EXISTS `' . $wpdb->prefix . $cocoman_table . '`' ); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery
 	}
-	foreach ( array( 'cocoman_settings', 'cocoman_policy_version', 'cocoman_db_version', 'ccm_settings', 'ccm_policy_version', 'ccm_db_version' ) as $cocoman_option ) {
+	foreach ( array( 'cocoman_settings', 'cocoman_policy_version', 'cocoman_db_version', 'cocoman_migration_error', 'ccm_settings', 'ccm_policy_version', 'ccm_db_version' ) as $cocoman_option ) {
 		delete_option( $cocoman_option );
 	}
 	$wpdb->query( "DELETE FROM {$wpdb->options} WHERE option_name LIKE '\\_transient\\_cocoman\\_rl\\_%' OR option_name LIKE '\\_transient\\_timeout\\_cocoman\\_rl\\_%' OR option_name LIKE '\\_transient\\_ccm\\_rl\\_%' OR option_name LIKE '\\_transient\\_timeout\\_ccm\\_rl\\_%'" ); // phpcs:ignore

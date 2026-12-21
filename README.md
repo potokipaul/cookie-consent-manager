@@ -4,7 +4,7 @@ A WordPress cookie consent engine: granular consent categories, automatic
 script and embed blocking, an audit-ready consent log, and Google Consent
 Mode v2 support.
 
-## Features (v1.1.1)
+## Features (v1.1.2)
 
 - **Banner**: Accept All / Reject / Customize, with Accept and Reject styled
   identically. It renders in a Shadow DOM so theme CSS can't touch it, and

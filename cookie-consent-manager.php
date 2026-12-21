@@ -3,7 +3,7 @@
  * Plugin Name:       Cookie Consent Manager by Paul Potoki
  * Plugin URI:        https://potokipaul.com/portfolio/cookie-consent-manager/
  * Description:       Cookie consent engine — granular categories, automatic script and embed blocking, consent logging for audits, and Google Consent Mode v2 support.
- * Version:           1.1.1
+ * Version:           1.1.2
  * Requires PHP:      7.4
  * Requires at least: 5.8
  * Author:            Paul Potoki
@@ -18,7 +18,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit; // No direct access.
 }
 
-define( 'COCOMAN_VERSION', '1.1.1' );
+define( 'COCOMAN_VERSION', '1.1.2' );
 define( 'COCOMAN_DB_VERSION', '3' );
 define( 'COCOMAN_PLUGIN_FILE', __FILE__ );
 define( 'COCOMAN_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );

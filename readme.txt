@@ -3,7 +3,7 @@ Contributors: potokipaul
 Requires at least: 5.8
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.1.1
+Stable tag: 1.1.2
 License: GPLv2 or later
 
 Cookie consent engine: granular categories, automatic script and embed
@@ -87,6 +87,20 @@ upgrade from 1.0.x so a host/theme can purge its own cache).
   `cocoman-config`, `cocoman-engine` and `cocoman-banner-js`.
 
 == Changelog ==
+
+= 1.1.2 =
+Fixes
+* Critical: sites updating straight from 0.1.x to 1.1.x showed an empty
+  Consent Log. The old log table has no created_at_utc column, so
+  copying it to the new table failed and kept failing. No entries were
+  lost: they stayed in the old wp_ccm_consent_logs table. The copy now
+  uses only the columns the old table has, and sites stuck on 1.1.0 or
+  1.1.1 finish it automatically after updating.
+* After a stuck log copy succeeded on a later attempt, the upgrade kept
+  re-running on every request. It now completes normally.
+* If the old log can't be copied, administrators now see a notice with
+  the number of entries waiting and the database error, instead of an
+  empty log with no explanation.
 
 = 1.1.1 =
 Security
